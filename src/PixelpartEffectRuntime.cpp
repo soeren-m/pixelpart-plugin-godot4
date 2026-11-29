@@ -405,11 +405,11 @@ Ref<PixelpartParticleType> PixelpartEffectRuntime::get_particle_type(int id) con
 	return particleTypeIt->second;
 }
 Ref<PixelpartParticleType> PixelpartEffectRuntime::get_particle_type_at_index(int index) const {
-	if(index < 0 || index >= static_cast<int>(effect.sceneGraph().count())) {
+	if(index < 0 || index >= static_cast<int>(effect.particleTypes().count())) {
 		return Ref<PixelpartParticleType>();
 	}
 
-	auto it = effect.sceneGraph().begin();
+	auto it = effect.particleTypes().begin();
 	std::advance(it, index);
 
 	pixelpart::id_t id = it->id();
