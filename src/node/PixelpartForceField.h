@@ -25,6 +25,13 @@ public:
 	 * @brief Whether the force field has an infinite area of effect.
 	 */
 	bool infinite;
+
+	/**
+	 * @brief How strongly particles are affected by the force field.
+	 *
+	 * Negative values reverse the force direction. Attraction fields then repel particles, for example.
+	 */
+	Ref<PixelpartAnimatedPropertyFloat> strength;
 #endif
 
 	virtual void init(pixelpart::Node* internalNode, pixelpart::EffectEngine* effectEnginePtr) override;

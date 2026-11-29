@@ -16,6 +16,18 @@ public:
 	PixelpartVortexField();
 	virtual ~PixelpartVortexField();
 
+#ifdef DOXYGEN
+	/**
+	 * @brief How strongly particles are accelerated outwards.
+	 */
+	Ref<PixelpartAnimatedPropertyFloat> tangential_strength;
+
+	/**
+	 * @brief How strongly the vortex field attracts particles.
+	 */
+	Ref<PixelpartAnimatedPropertyFloat> radial_strength;
+#endif
+
 	virtual void init(pixelpart::Node* internalNode, pixelpart::EffectEngine* effectEnginePtr) override;
 
 	/**

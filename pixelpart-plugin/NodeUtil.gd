@@ -35,7 +35,7 @@ static func print_info(node: PixelpartNode):
 	elif point_light: typestr = "PointLightSource"
 	elif spot_light: typestr = "SpotLightSource"
 
-	print("Node \"", node.get_name(), "\":",
-		" id=", node.get_id(),
-		" parent_id=", node.get_parent_id(),
+	print("Node \"", node.name, "\":",
+		" id=", node.id,
+		" parent_id=", node.parent_id,
 		" type=", typestr)

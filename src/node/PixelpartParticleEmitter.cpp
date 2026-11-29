@@ -188,10 +188,13 @@ void PixelpartParticleEmitter::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_spread"), &PixelpartParticleEmitter::get_spread);
 
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "shape"), "set_shape", "get_shape");
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "shape_point_count", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_READ_ONLY), "", "get_shape_point_count");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "distribution"), "set_distribution", "get_distribution");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "grid_order"), "set_grid_order", "get_grid_order");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "emission_mode"), "set_emission_mode", "get_emission_mode");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "direction_mode"), "set_direction_mode", "get_direction_mode");
+	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "direction", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_READ_ONLY), "", "get_direction");
+	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "spread", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_READ_ONLY), "", "get_spread");
 
 	BIND_ENUM_CONSTANT(SHAPE_POINT);
 	BIND_ENUM_CONSTANT(SHAPE_LINE);
