@@ -93,15 +93,25 @@ PixelpartParticleEmitter::GridOrderType PixelpartParticleEmitter::get_grid_order
 
 	return static_cast<GridOrderType>(particleEmitter->gridOrder());
 }
-void PixelpartParticleEmitter::set_grid_size(int x, int y, int z) {
+void PixelpartParticleEmitter::set_grid_size(Vector3i size) {
 	if(!particleEmitter) {
 		return;
 	}
 
 	particleEmitter->gridSize(
-		static_cast<std::uint32_t>(x),
-		static_cast<std::uint32_t>(y),
-		static_cast<std::uint32_t>(z));
+		static_cast<std::uint32_t>(std::max(size.x, 1)),
+		static_cast<std::uint32_t>(std::max(size.y, 1)),
+		static_cast<std::uint32_t>(std::max(size.z, 1)));
+}
+Vector3i PixelpartParticleEmitter::get_grid_size() const {
+	if(!particleEmitter) {
+		return Vector3i(0, 0, 0);
+	}
+
+	return Vector3i(
+		static_cast<std::int32_t>(particleEmitter->gridSizeX()),
+		static_cast<std::int32_t>(particleEmitter->gridSizeY()),
+		static_cast<std::int32_t>(particleEmitter->gridSizeZ()));
 }
 int PixelpartParticleEmitter::get_grid_size_x() const {
 	return particleEmitter ? static_cast<int>(particleEmitter->gridSizeX()) : 0;
@@ -176,10 +186,8 @@ void PixelpartParticleEmitter::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_distribution"), &PixelpartParticleEmitter::get_distribution);
 	ClassDB::bind_method(D_METHOD("set_grid_order", "mode"), &PixelpartParticleEmitter::set_grid_order);
 	ClassDB::bind_method(D_METHOD("get_grid_order"), &PixelpartParticleEmitter::get_grid_order);
-	ClassDB::bind_method(D_METHOD("set_grid_size", "x", "y", "z"), &PixelpartParticleEmitter::set_grid_size);
-	ClassDB::bind_method(D_METHOD("get_grid_size_x"), &PixelpartParticleEmitter::get_grid_size_x);
-	ClassDB::bind_method(D_METHOD("get_grid_size_y"), &PixelpartParticleEmitter::get_grid_size_y);
-	ClassDB::bind_method(D_METHOD("get_grid_size_z"), &PixelpartParticleEmitter::get_grid_size_z);
+	ClassDB::bind_method(D_METHOD("set_grid_size", "size"), &PixelpartParticleEmitter::set_grid_size);
+	ClassDB::bind_method(D_METHOD("get_grid_size"), &PixelpartParticleEmitter::get_grid_size);
 	ClassDB::bind_method(D_METHOD("set_emission_mode", "mode"), &PixelpartParticleEmitter::set_emission_mode);
 	ClassDB::bind_method(D_METHOD("get_emission_mode"), &PixelpartParticleEmitter::get_emission_mode);
 	ClassDB::bind_method(D_METHOD("set_direction_mode", "mode"), &PixelpartParticleEmitter::set_direction_mode);
@@ -191,6 +199,7 @@ void PixelpartParticleEmitter::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "shape_point_count", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_READ_ONLY), "", "get_shape_point_count");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "distribution"), "set_distribution", "get_distribution");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "grid_order"), "set_grid_order", "get_grid_order");
+	ADD_PROPERTY(PropertyInfo(Variant::VECTOR3I, "grid_size"), "set_grid_size", "get_grid_size");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "emission_mode"), "set_emission_mode", "get_emission_mode");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "direction_mode"), "set_direction_mode", "get_direction_mode");
 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "direction", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_READ_ONLY), "", "get_direction");
@@ -228,5 +237,10 @@ void PixelpartParticleEmitter::_bind_methods() {
 	BIND_ENUM_CONSTANT(DIRECTION_INWARDS);
 	BIND_ENUM_CONSTANT(DIRECTION_INHERIT);
 	BIND_ENUM_CONSTANT(DIRECTION_INHERIT_INVERSE);
+
+	// Deprecated
+	ClassDB::bind_method(D_METHOD("get_grid_size_x"), &PixelpartParticleEmitter::get_grid_size_x);
+	ClassDB::bind_method(D_METHOD("get_grid_size_y"), &PixelpartParticleEmitter::get_grid_size_y);
+	ClassDB::bind_method(D_METHOD("get_grid_size_z"), &PixelpartParticleEmitter::get_grid_size_z);
 }
 }

@@ -222,6 +222,13 @@ public:
 	GridOrderType grid_order;
 
 	/**
+	 * @brief Number of grid cells.
+	 *
+	 * Only applicable for grid distribution modes.
+	 */
+	Vector3i grid_size;
+
+	/**
 	 * @brief Emission mode to control when particles are created
 	 * during the lifetime of the emitter.
 	 */
@@ -351,16 +358,25 @@ public:
 	 *
 	 * Only applicable for grid distribution modes.
 	 *
-	 * @param x Number of cells in X direction
-	 * @param y Number of cells in Y direction
-	 * @param z Number of cells in Z direction
+	 * @param size Number of cells in X, Y and Z direction
 	 */
-	void set_grid_size(int x, int y, int z);
+	void set_grid_size(Vector3i size);
+
+	/**
+	 * @brief Return the number of grid cells.
+	 *
+	 * Only applicable for grid distribution modes.
+	 *
+	 * @return Number of cells in X, Y and Z direction
+	 */
+	Vector3i get_grid_size() const;
 
 	/**
 	 * @brief Return the number of grid cells in X direction.
 	 *
 	 * Only applicable for grid distribution modes.
+	 *
+	 * @deprecated Use `get_grid_size` instead.
 	 *
 	 * @return Number of cells
 	 */
@@ -371,6 +387,8 @@ public:
 	 *
 	 * Only applicable for grid distribution modes.
 	 *
+	 * @deprecated Use `get_grid_size` instead.
+	 *
 	 * @return Number of cells
 	 */
 	int get_grid_size_y() const;
@@ -379,6 +397,8 @@ public:
 	 * @brief Return the number of grid cells in Z direction.
 	 *
 	 * Only applicable for grid distribution modes.
+	 *
+	 * @deprecated Use `get_grid_size` instead.
 	 *
 	 * @return Number of cells
 	 */

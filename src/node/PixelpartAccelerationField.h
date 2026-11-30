@@ -39,6 +39,11 @@ public:
 	 * @brief How much the force strength varies between cells of the grid.
 	 */
 	Ref<PixelpartAnimatedPropertyFloat> acceleration_strength_variance;
+
+	/**
+	 * @brief The number of grid cells of the force field grid.
+	 */
+	Vector3i acceleration_grid_size;
 #endif
 
 	virtual void init(pixelpart::Node* internalNode, pixelpart::EffectEngine* effectEnginePtr) override;
@@ -70,14 +75,21 @@ public:
 	 *
 	 * Each cell of the grid varies in direction and strength determined by the direction and strength variance values.
 	 *
-	 * @param x Size on X axis
-	 * @param y Size on Y axis
-	 * @param z Size on Z axis
+	 * @param size Number of cells in X, Y and Z direction
 	 */
-	void set_acceleration_grid_size(int x, int y, int z);
+	void set_acceleration_grid_size(Vector3i size);
+
+	/**
+	 * @brief The number of grid cells of the force field grid.
+	 *
+	 * @return Number of cells in X, Y and Z direction
+	 */
+	Vector3i get_acceleration_grid_size() const;
 
 	/**
 	 * @brief The number of grid cells on the X axis of the force field grid.
+	 *
+	 * @deprecated Use `get_acceleration_grid_size` instead.
 	 *
 	 * @return Size on X axis
 	 */
@@ -86,12 +98,16 @@ public:
 	/**
 	 * @brief The number of grid cells on the Y axis of the force field grid.
 	 *
+	 * @deprecated Use `get_acceleration_grid_size` instead.
+	 *
 	 * @return Size on Y axis
 	 */
 	int get_acceleration_grid_size_y() const;
 
 	/**
 	 * @brief The number of grid cells on the Z axis of the force field grid.
+	 *
+	 * @deprecated Use `get_acceleration_grid_size` instead.
 	 *
 	 * @return Size on Z axis
 	 */
