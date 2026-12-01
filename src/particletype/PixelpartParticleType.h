@@ -74,24 +74,57 @@ public:
 		ALIGNMENT_NONE = 0,
 
 		/**
+		 * Particles align with the screen plane (3D).
+		 */
+		ALIGNMENT_VIEW_DIRECTION = 1,
+
+		/**
 		 * Particles always face the camera (3D).
+		 * The particle orientation does not change when looking around.
 		 */
-		ALIGNMENT_CAMERA = 1,
+		ALIGNMENT_VIEW_POSITION = 2,
 
 		/**
-		 * Particles align to their own velocity vector.
+		 * Particles align to their velocity vector.
 		 */
-		ALIGNMENT_MOTION = 2,
+		ALIGNMENT_MOTION = 3,
 
 		/**
-		 * Particles face their emitter.
+		 * Particles rotate towards their emitter.
 		 */
-		ALIGNMENT_EMISSION = 3,
+		ALIGNMENT_EMISSION_DIRECTION = 4,
 
 		/**
-		 * Particles copy the rotation of their emitter.
+		 * Particles align on a plane with a normal pointing towards their emitter (3D).
 		 */
-		ALIGNMENT_EMITTER = 4
+		ALIGNMENT_EMISSION_PLANE = 5,
+
+		/**
+		 * Particles mimic the rotation of their emitter.
+		 */
+		ALIGNMENT_EMITTER_ORIENTATION = 6,
+
+		/**
+		 * Particles always face the camera (3D).
+		 * The particle orientation does not change when looking around.
+		 *
+		 * @deprecated Use 'ALIGNMENT_VIEW_POSITION' instead.
+		 */
+		ALIGNMENT_CAMERA = ALIGNMENT_VIEW_POSITION,
+
+		/**
+		 * Particles align on a plane with a normal pointing towards their emitter (3D).
+		 *
+		 * @deprecated Use 'ALIGNMENT_EMISSION_PLANE' instead.
+		 */
+		ALIGNMENT_EMISSION = ALIGNMENT_EMISSION_PLANE,
+
+		/**
+		 * Particles mimic the rotation of their emitter.
+		 *
+		 * @deprecated Use 'ALIGNMENT_EMITTER_ORIENTATION' instead.
+		 */
+		ALIGNMENT_EMITTER = ALIGNMENT_EMITTER_ORIENTATION
 	};
 
 	PixelpartParticleType();

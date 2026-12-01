@@ -506,15 +506,20 @@ void PixelpartParticleType::_bind_methods() {
 	BIND_ENUM_CONSTANT(ROTATION_VELOCITY);
 
 	BIND_ENUM_CONSTANT(ALIGNMENT_NONE);
-	BIND_ENUM_CONSTANT(ALIGNMENT_CAMERA);
+	BIND_ENUM_CONSTANT(ALIGNMENT_VIEW_DIRECTION);
+	BIND_ENUM_CONSTANT(ALIGNMENT_VIEW_POSITION);
 	BIND_ENUM_CONSTANT(ALIGNMENT_MOTION);
-	BIND_ENUM_CONSTANT(ALIGNMENT_EMISSION);
-	BIND_ENUM_CONSTANT(ALIGNMENT_EMITTER);
+	BIND_ENUM_CONSTANT(ALIGNMENT_EMISSION_DIRECTION);
+	BIND_ENUM_CONSTANT(ALIGNMENT_EMISSION_PLANE);
+	BIND_ENUM_CONSTANT(ALIGNMENT_EMITTER_ORIENTATION);
 
 	// Deprecated
 	ClassDB::bind_method(D_METHOD("set_position_relative", "mode"), &PixelpartParticleType::set_position_relative);
 	ClassDB::bind_method(D_METHOD("is_position_relative"), &PixelpartParticleType::is_position_relative);
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "position_relative"), "set_position_relative", "is_position_relative");
 	ClassDB::bind_method(D_METHOD("get_acceleration"), &PixelpartParticleType::get_linear_acceleration);
+	BIND_ENUM_CONSTANT(ALIGNMENT_CAMERA);
+	BIND_ENUM_CONSTANT(ALIGNMENT_EMISSION);
+	BIND_ENUM_CONSTANT(ALIGNMENT_EMITTER);
 }
 }
