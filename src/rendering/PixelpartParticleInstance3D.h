@@ -23,7 +23,7 @@ namespace godot {
 class PixelpartParticleInstance3D {
 public:
 	PixelpartParticleInstance3D(VisualInstance3D* parent,
-		const pixelpart::Effect& eff, pixelpart::id_t emitterId, pixelpart::id_t typeId,
+		const pixelpart::Effect& eff, pixelpart::Id emitterId, pixelpart::Id typeId,
 		PixelpartGraphicsResourceProvider& resourceProvider, PixelpartShaderProvider& shaderProvider,
 		std::shared_ptr<pixelpart::ThreadPool> threadPool);
 	PixelpartParticleInstance3D(const PixelpartParticleInstance3D&) = delete;
@@ -44,8 +44,8 @@ private:
 	VisualInstance3D* parentNode = nullptr;
 
 	const pixelpart::Effect& effect;
-	pixelpart::id_t particleEmitterId;
-	pixelpart::id_t particleTypeId;
+	pixelpart::Id particleEmitterId;
+	pixelpart::Id particleTypeId;
 
 	RID instanceRid;
 	Ref<ArrayMesh> arrayMesh;

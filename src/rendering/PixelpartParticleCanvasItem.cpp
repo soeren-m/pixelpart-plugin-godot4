@@ -21,7 +21,7 @@
 
 namespace godot {
 PixelpartParticleCanvasItem::PixelpartParticleCanvasItem(Node2D* parent,
-	const pixelpart::Effect& eff, pixelpart::id_t emitterId, pixelpart::id_t typeId,
+	const pixelpart::Effect& eff, pixelpart::Id emitterId, pixelpart::Id typeId,
 	PixelpartGraphicsResourceProvider& resourceProvider, PixelpartShaderProvider& shaderProvider,
 	std::shared_ptr<pixelpart::ThreadPool> threadPool) :
 	parentNode(parent), effect(eff), particleEmitterId(emitterId), particleTypeId(typeId) {
@@ -75,11 +75,11 @@ void PixelpartParticleCanvasItem::draw(const pixelpart::ParticleCollection& part
 	custom0Array.resize(static_cast<std::int64_t>(bufferDimensions[4] * 4));
 
 	vertexGenerator->generateVertexData(pixelpart::VertexDataBufferCollection({
-			reinterpret_cast<std::uint8_t*>(indexArray.ptrw()),
-			reinterpret_cast<std::uint8_t*>(vertexArray.ptrw()),
-			reinterpret_cast<std::uint8_t*>(uvArray.ptrw()),
-			reinterpret_cast<std::uint8_t*>(colorArray.ptrw()),
-			reinterpret_cast<std::uint8_t*>(custom0Array.ptrw())
+			reinterpret_cast<unsigned char*>(indexArray.ptrw()),
+			reinterpret_cast<unsigned char*>(vertexArray.ptrw()),
+			reinterpret_cast<unsigned char*>(uvArray.ptrw()),
+			reinterpret_cast<unsigned char*>(colorArray.ptrw()),
+			reinterpret_cast<unsigned char*>(custom0Array.ptrw())
 		}),
 		particles.readPtr(), particles.count(),
 		runtimeContext, sceneContext);
@@ -103,7 +103,7 @@ void PixelpartParticleCanvasItem::create_material(PixelpartGraphicsResourceProvi
 	const pixelpart::ParticleType& particleType = effect.particleTypes().at(particleTypeId);
 	const pixelpart::MaterialInstance& materialInstance = particleType.materialInstance();
 
-	std::unordered_map<pixelpart::id_t, std::string> shaderParameterNames;
+	std::unordered_map<pixelpart::Id, std::string> shaderParameterNames;
 	std::unordered_map<std::string, std::string> textureResourceIds;
 
 	if(materialInstance.builtInMaterial()) {
@@ -160,31 +160,31 @@ void PixelpartParticleCanvasItem::create_material(PixelpartGraphicsResourceProvi
 		StringName shaderParameterName = StringName(shaderParameterNames.at(parameterName).c_str());
 
 		switch(parameterValue.type()) {
-			case pixelpart::VariantParameter::Value::type_int:
+			case pixelpart::VariantParameter::Value::typeInt:
 				rs->material_set_param(materialRid, shaderParameterName, pxpt_to_gd(parameterValue.valueInt()));
 				break;
-			case pixelpart::VariantParameter::Value::type_float:
+			case pixelpart::VariantParameter::Value::typeFloat:
 				rs->material_set_param(materialRid, shaderParameterName, pxpt_to_gd(parameterValue.valueFloat()));
 				break;
-			case pixelpart::VariantParameter::Value::type_float2:
+			case pixelpart::VariantParameter::Value::typeFloat2:
 				rs->material_set_param(materialRid, shaderParameterName, pxpt_to_gd(parameterValue.valueFloat2()));
 				break;
-			case pixelpart::VariantParameter::Value::type_float3:
+			case pixelpart::VariantParameter::Value::typeFloat3:
 				rs->material_set_param(materialRid, shaderParameterName, pxpt_to_gd(parameterValue.valueFloat3()));
 				break;
-			case pixelpart::VariantParameter::Value::type_float4:
+			case pixelpart::VariantParameter::Value::typeFloat4:
 				rs->material_set_param(materialRid, shaderParameterName, pxpt_to_gd(parameterValue.valueFloat4()));
 				break;
-			case pixelpart::VariantParameter::Value::type_bool:
+			case pixelpart::VariantParameter::Value::typeBool:
 				rs->material_set_param(materialRid, shaderParameterName, parameterValue.valueBool());
 				break;
-			case pixelpart::VariantParameter::Value::type_enum:
+			case pixelpart::VariantParameter::Value::typeEnum:
 				rs->material_set_param(materialRid, shaderParameterName, pxpt_to_gd(parameterValue.valueEnum()));
 				break;
-			case pixelpart::VariantParameter::Value::type_color:
+			case pixelpart::VariantParameter::Value::typeColor:
 				rs->material_set_param(materialRid, shaderParameterName, pxpt_to_gd_color(parameterValue.valueColor()));
 				break;
-			case pixelpart::VariantParameter::Value::type_resource_image:
+			case pixelpart::VariantParameter::Value::typeResourceImage:
 				if(resourceProvider.get_textures().count(parameterValue.valueResourceId()) != 0) {
 					rs->material_set_param(materialRid, shaderParameterName, resourceProvider.get_textures().at(parameterValue.valueResourceId())->get_rid());
 				}
@@ -210,13 +210,13 @@ void PixelpartParticleCanvasItem::create_canvas_item() {
 }
 void PixelpartParticleCanvasItem::create_vertex_generator(std::shared_ptr<pixelpart::ThreadPool> threadPool) {
 	pixelpart::VertexFormat vertexFormat({
-			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::index, pixelpart::VertexDataGenerationMode::vertex, pixelpart::VertexDataType::type_int32, 0, 0, sizeof(std::int32_t)),
-			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::position2d, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 1, 0, sizeof(float) * 2),
-			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::texture_coord, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 2, 0, sizeof(float) * 2),
-			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::color, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 3, 0, sizeof(float) * 4),
-			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::velocity2d, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 4, 0, sizeof(float) * 4),
-			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::life, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 4, sizeof(float) * 2, sizeof(float) * 4),
-			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::id, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::type_float, 4, sizeof(float) * 3, sizeof(float) * 4)
+			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::index, pixelpart::VertexDataGenerationMode::vertex, pixelpart::VertexDataType::typeInt32, 0, 0, sizeof(std::int32_t)),
+			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::position2d, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 1, 0, sizeof(float) * 2),
+			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::textureCoord, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 2, 0, sizeof(float) * 2),
+			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::color, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 3, 0, sizeof(float) * 4),
+			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::velocity2d, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 4, 0, sizeof(float) * 4),
+			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::life, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 4, sizeof(float) * 2, sizeof(float) * 4),
+			pixelpart::VertexAttribute(pixelpart::VertexAttributeUsage::id, pixelpart::VertexDataGenerationMode::element, pixelpart::VertexDataType::typeFloat, 4, sizeof(float) * 3, sizeof(float) * 4)
 		}, pixelpart::VertexWindingOrder::cw);
 
 	vertexGenerator = std::make_unique<pixelpart::ParticleVertexGenerator>(

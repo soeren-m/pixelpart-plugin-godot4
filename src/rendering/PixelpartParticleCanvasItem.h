@@ -19,7 +19,7 @@ namespace godot {
 class PixelpartParticleCanvasItem {
 public:
 	PixelpartParticleCanvasItem(Node2D* parent,
-		const pixelpart::Effect& eff, pixelpart::id_t emitterId, pixelpart::id_t typeId,
+		const pixelpart::Effect& eff, pixelpart::Id emitterId, pixelpart::Id typeId,
 		PixelpartGraphicsResourceProvider& resourceProvider, PixelpartShaderProvider& shaderProvider,
 		std::shared_ptr<pixelpart::ThreadPool> threadPool);
 	PixelpartParticleCanvasItem(const PixelpartParticleCanvasItem&) = delete;
@@ -38,8 +38,8 @@ private:
 	Node2D* parentNode = nullptr;
 
 	const pixelpart::Effect& effect;
-	pixelpart::id_t particleEmitterId;
-	pixelpart::id_t particleTypeId;
+	pixelpart::Id particleEmitterId;
+	pixelpart::Id particleTypeId;
 
 	RID canvasItemRid;
 	RID meshRid;

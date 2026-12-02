@@ -23,18 +23,18 @@ Color pxpt_to_gd_color(const pixelpart::float4_t& v) {
 }
 Variant pxpt_to_gd(const pixelpart::VariantValue& v) {
 	switch(v.type()) {
-		case pixelpart::VariantValue::type_bool:
-			return Variant(v.valueBool());
-		case pixelpart::VariantValue::type_int:
-			return Variant(v.valueInt());
-		case pixelpart::VariantValue::type_float:
-			return Variant(v.valueFloat());
-		case pixelpart::VariantValue::type_float2:
-			return Variant(pxpt_to_gd(v.valueFloat2()));
-		case pixelpart::VariantValue::type_float3:
-			return Variant(pxpt_to_gd(v.valueFloat3()));
-		case pixelpart::VariantValue::type_float4:
-			return Variant(pxpt_to_gd(v.valueFloat4()));
+		case pixelpart::VariantValue::typeBool:
+			return Variant(v.get<bool>());
+		case pixelpart::VariantValue::typeInt:
+			return Variant(v.get<pixelpart::int_t>());
+		case pixelpart::VariantValue::typeFloat:
+			return Variant(v.get<pixelpart::float_t>());
+		case pixelpart::VariantValue::typeFloat2:
+			return Variant(pxpt_to_gd(v.get<pixelpart::float2_t>()));
+		case pixelpart::VariantValue::typeFloat3:
+			return Variant(pxpt_to_gd(v.get<pixelpart::float3_t>()));
+		case pixelpart::VariantValue::typeFloat4:
+			return Variant(pxpt_to_gd(v.get<pixelpart::float4_t>()));
 		default:
 			return Variant();
 	}
@@ -64,19 +64,19 @@ pixelpart::float4_t gd_to_pxpt(const Color& v) {
 pixelpart::VariantValue gd_to_pxpt(const Variant& v) {
 	switch(v.get_type()) {
 		case Variant::BOOL:
-			return pixelpart::VariantValue::Bool(static_cast<bool>(v));
+			return pixelpart::VariantValue::boolValue(static_cast<bool>(v));
 		case Variant::INT:
-			return pixelpart::VariantValue::Int(static_cast<std::int64_t>(v));
+			return pixelpart::VariantValue::intValue(static_cast<std::int64_t>(v));
 		case Variant::FLOAT:
-			return pixelpart::VariantValue::Float(static_cast<double>(v));
+			return pixelpart::VariantValue::floatValue(static_cast<double>(v));
 		case Variant::VECTOR2:
-			return pixelpart::VariantValue::Float2(gd_to_pxpt(static_cast<Vector2>(v)));
+			return pixelpart::VariantValue::float2Value(gd_to_pxpt(static_cast<Vector2>(v)));
 		case Variant::VECTOR3:
-			return pixelpart::VariantValue::Float3(gd_to_pxpt(static_cast<Vector3>(v)));
+			return pixelpart::VariantValue::float3Value(gd_to_pxpt(static_cast<Vector3>(v)));
 		case Variant::VECTOR4:
-			return pixelpart::VariantValue::Float4(gd_to_pxpt(static_cast<Vector4>(v)));
+			return pixelpart::VariantValue::float4Value(gd_to_pxpt(static_cast<Vector4>(v)));
 		case Variant::COLOR:
-			return pixelpart::VariantValue::Float4(gd_to_pxpt(static_cast<Color>(v)));
+			return pixelpart::VariantValue::float4Value(gd_to_pxpt(static_cast<Color>(v)));
 		default:
 			return pixelpart::VariantValue();
 	}

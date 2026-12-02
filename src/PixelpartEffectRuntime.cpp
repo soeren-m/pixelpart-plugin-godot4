@@ -117,7 +117,7 @@ void PixelpartEffectRuntime::advance(double dt) {
 		simulationTime -= timeStep * speed;
 		effectEngine->advance(timeStep * speed);
 
-		for(pixelpart::id_t eventId : effectEngine->context().invokedEvents()) {
+		for(pixelpart::Id eventId : effectEngine->context().invokedEvents()) {
 			invokedEventIds.push_back(eventId);
 		}
 
@@ -224,7 +224,7 @@ void PixelpartEffectRuntime::set_input(String name, const pixelpart::VariantValu
 	std::string inputName = gd_to_pxpt(name);
 
 	auto inputIt = std::find_if(effect.inputs().begin(), effect.inputs().end(),
-		[&inputName](const std::pair<pixelpart::id_t, pixelpart::EffectInput>& entry) {
+		[&inputName](const std::pair<pixelpart::Id, pixelpart::EffectInput>& entry) {
 			return entry.second.name() == inputName;
 		});
 
@@ -242,7 +242,7 @@ pixelpart::VariantValue PixelpartEffectRuntime::get_input(String name) const {
 	std::string inputName = gd_to_pxpt(name);
 
 	auto inputIt = std::find_if(effect.inputs().begin(), effect.inputs().end(),
-		[&inputName](const std::pair<pixelpart::id_t, pixelpart::EffectInput>& entry) {
+		[&inputName](const std::pair<pixelpart::Id, pixelpart::EffectInput>& entry) {
 			return entry.second.name() == inputName;
 		});
 
@@ -270,7 +270,7 @@ void PixelpartEffectRuntime::activate_trigger(String name) {
 	std::string triggerName = gd_to_pxpt(name);
 
 	auto triggerIt = std::find_if(effect.triggers().begin(), effect.triggers().end(),
-		[&triggerName](const std::pair<pixelpart::id_t, pixelpart::EffectTrigger>& entry) {
+		[&triggerName](const std::pair<pixelpart::Id, pixelpart::EffectTrigger>& entry) {
 			return entry.second.name() == triggerName;
 		});
 
@@ -285,7 +285,7 @@ bool PixelpartEffectRuntime::is_trigger_activated(String name) const {
 	std::string triggerName = gd_to_pxpt(name);
 
 	auto triggerIt = std::find_if(effect.triggers().begin(), effect.triggers().end(),
-		[&triggerName](const std::pair<pixelpart::id_t, pixelpart::EffectTrigger>& entry) {
+		[&triggerName](const std::pair<pixelpart::Id, pixelpart::EffectTrigger>& entry) {
 			return entry.second.name() == triggerName;
 		});
 
@@ -297,7 +297,7 @@ bool PixelpartEffectRuntime::is_trigger_activated(String name) const {
 	return effectEngine->context().triggerActivated(triggerIt->first);
 }
 
-String PixelpartEffectRuntime::get_event_name(pixelpart::id_t id) const {
+String PixelpartEffectRuntime::get_event_name(pixelpart::Id id) const {
 	auto eventIt = effect.events().find(id);
 	if(eventIt == effect.events().end()) {
 		return String();
@@ -305,7 +305,7 @@ String PixelpartEffectRuntime::get_event_name(pixelpart::id_t id) const {
 
 	return String(eventIt->second.name().c_str());
 }
-std::vector<pixelpart::id_t> PixelpartEffectRuntime::get_invoked_events() const {
+std::vector<pixelpart::Id> PixelpartEffectRuntime::get_invoked_events() const {
 	return invokedEventIds;
 }
 
@@ -339,8 +339,8 @@ void PixelpartEffectRuntime::spawn_particles(String particleEmitterName, String 
 	}
 
 	effectEngine->generateParticles(static_cast<std::uint32_t>(count),
-		pixelpart::id_t(static_cast<std::uint32_t>(particleEmitter->get_id())),
-		pixelpart::id_t(static_cast<std::uint32_t>(particleType->get_id())),
+		pixelpart::Id(static_cast<std::uint32_t>(particleEmitter->get_id())),
+		pixelpart::Id(static_cast<std::uint32_t>(particleType->get_id())),
 		pixelpart::EffectRuntimeContext());
 }
 
@@ -358,7 +358,7 @@ Ref<PixelpartNode> PixelpartEffectRuntime::find_effect_node(String name) const {
 	return nodeIt->second;
 }
 Ref<PixelpartNode> PixelpartEffectRuntime::get_effect_node(int id) const {
-	auto nodeIt = nodeRefs.find(pixelpart::id_t(static_cast<std::uint32_t>(id)));
+	auto nodeIt = nodeRefs.find(pixelpart::Id(static_cast<std::uint32_t>(id)));
 	if(nodeIt == nodeRefs.end()) {
 		return Ref<PixelpartNode>();
 	}
@@ -373,7 +373,7 @@ Ref<PixelpartNode> PixelpartEffectRuntime::get_effect_node_at_index(int index) c
 	auto it = effect.sceneGraph().begin();
 	std::advance(it, index);
 
-	pixelpart::id_t id = it->id();
+	pixelpart::Id id = it->id();
 
 	auto nodeIt = nodeRefs.find(id);
 	if(nodeIt == nodeRefs.end()) {
@@ -397,7 +397,7 @@ Ref<PixelpartParticleType> PixelpartEffectRuntime::find_particle_type(String nam
 	return particleTypeIt->second;
 }
 Ref<PixelpartParticleType> PixelpartEffectRuntime::get_particle_type(int id) const {
-	auto particleTypeIt = particleTypeRefs.find(pixelpart::id_t(static_cast<std::uint32_t>(id)));
+	auto particleTypeIt = particleTypeRefs.find(pixelpart::Id(static_cast<std::uint32_t>(id)));
 	if(particleTypeIt == particleTypeRefs.end()) {
 		return Ref<PixelpartParticleType>();
 	}
@@ -412,7 +412,7 @@ Ref<PixelpartParticleType> PixelpartEffectRuntime::get_particle_type_at_index(in
 	auto it = effect.particleTypes().begin();
 	std::advance(it, index);
 
-	pixelpart::id_t id = it->id();
+	pixelpart::Id id = it->id();
 
 	auto particleTypeIt = particleTypeRefs.find(id);
 	if(particleTypeIt == particleTypeRefs.end()) {

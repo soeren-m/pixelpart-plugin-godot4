@@ -57,7 +57,7 @@ void PixelpartEffect::_process(double dt) {
 
 	effectRuntime.advance(dt);
 
-	for(pixelpart::id_t eventId : effectRuntime.get_invoked_events()) {
+	for(pixelpart::Id eventId : effectRuntime.get_invoked_events()) {
 		emit_signal("effect_event",
 			static_cast<int>(eventId.value()), effectRuntime.get_event_name(eventId.value()));
 	}
@@ -239,40 +239,40 @@ Dictionary PixelpartEffect::get_inputs() const {
 }
 
 void PixelpartEffect::set_input_bool(String name, bool value) {
-	effectRuntime.set_input(name, pixelpart::VariantValue::Bool(value));
+	effectRuntime.set_input(name, pixelpart::VariantValue::boolValue(value));
 }
 void PixelpartEffect::set_input_int(String name, int value) {
-	effectRuntime.set_input(name, pixelpart::VariantValue::Int(gd_to_pxpt(value)));
+	effectRuntime.set_input(name, pixelpart::VariantValue::intValue(gd_to_pxpt(value)));
 }
 void PixelpartEffect::set_input_float(String name, float value) {
-	effectRuntime.set_input(name, pixelpart::VariantValue::Float(gd_to_pxpt(value)));
+	effectRuntime.set_input(name, pixelpart::VariantValue::floatValue(gd_to_pxpt(value)));
 }
 void PixelpartEffect::set_input_float2(String name, Vector2 value) {
-	effectRuntime.set_input(name, pixelpart::VariantValue::Float2(gd_to_pxpt(value)));
+	effectRuntime.set_input(name, pixelpart::VariantValue::float2Value(gd_to_pxpt(value)));
 }
 void PixelpartEffect::set_input_float3(String name, Vector3 value) {
-	effectRuntime.set_input(name, pixelpart::VariantValue::Float3(gd_to_pxpt(value)));
+	effectRuntime.set_input(name, pixelpart::VariantValue::float3Value(gd_to_pxpt(value)));
 }
 void PixelpartEffect::set_input_float4(String name, Vector4 value) {
-	effectRuntime.set_input(name, pixelpart::VariantValue::Float4(gd_to_pxpt(value)));
+	effectRuntime.set_input(name, pixelpart::VariantValue::float4Value(gd_to_pxpt(value)));
 }
 bool PixelpartEffect::get_input_bool(String name) const {
-	return effectRuntime.get_input(name).toBool();
+	return effectRuntime.get_input(name).cast<bool>();
 }
 int PixelpartEffect::get_input_int(String name) const {
-	return pxpt_to_gd(effectRuntime.get_input(name).toInt());
+	return pxpt_to_gd(effectRuntime.get_input(name).cast<pixelpart::int_t>());
 }
 float PixelpartEffect::get_input_float(String name) const {
-	return pxpt_to_gd(effectRuntime.get_input(name).toFloat());
+	return pxpt_to_gd(effectRuntime.get_input(name).cast<pixelpart::float_t>());
 }
 Vector2 PixelpartEffect::get_input_float2(String name) const {
-	return pxpt_to_gd(effectRuntime.get_input(name).toFloat2());
+	return pxpt_to_gd(effectRuntime.get_input(name).cast<pixelpart::float2_t>());
 }
 Vector3 PixelpartEffect::get_input_float3(String name) const {
-	return pxpt_to_gd(effectRuntime.get_input(name).toFloat3());
+	return pxpt_to_gd(effectRuntime.get_input(name).cast<pixelpart::float3_t>());
 }
 Vector4 PixelpartEffect::get_input_float4(String name) const {
-	return pxpt_to_gd(effectRuntime.get_input(name).toFloat4());
+	return pxpt_to_gd(effectRuntime.get_input(name).cast<pixelpart::float4_t>());
 }
 int PixelpartEffect::get_input_type(String name) const {
 	return static_cast<int>(effectRuntime.get_input(name).type());

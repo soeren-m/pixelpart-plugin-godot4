@@ -65,8 +65,8 @@ public:
 	void activate_trigger(String name);
 	bool is_trigger_activated(String name) const;
 
-	String get_event_name(pixelpart::id_t id) const;
-	std::vector<pixelpart::id_t> get_invoked_events() const;
+	String get_event_name(pixelpart::Id id) const;
+	std::vector<pixelpart::Id> get_invoked_events() const;
 
 	void select_lod(std::uint32_t lodIndex);
 	void select_lod(const pixelpart::float3_t& cameraPosition);
@@ -99,15 +99,15 @@ private:
 	std::unique_ptr<pixelpart::EffectEngine> effectEngine;
 	float simulationTime = 0.0f;
 
-	std::vector<pixelpart::id_t> invokedEventIds;
+	std::vector<pixelpart::Id> invokedEventIds;
 
 	std::uint32_t lod = 0;
 
-	std::unordered_map<pixelpart::id_t, Ref<PixelpartNode>> nodeRefs;
-	std::unordered_map<std::string, pixelpart::id_t> nodeNameIdMap;
+	std::unordered_map<pixelpart::Id, Ref<PixelpartNode>> nodeRefs;
+	std::unordered_map<std::string, pixelpart::Id> nodeNameIdMap;
 
-	std::unordered_map<pixelpart::id_t, Ref<PixelpartParticleType>> particleTypeRefs;
-	std::unordered_map<std::string, pixelpart::id_t> particleTypeNameIdMap;
+	std::unordered_map<pixelpart::Id, Ref<PixelpartParticleType>> particleTypeRefs;
+	std::unordered_map<std::string, pixelpart::Id> particleTypeNameIdMap;
 };
 }
 
