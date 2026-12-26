@@ -1,14 +1,14 @@
 {
     "nodes": [
         {
-            "name": "shader_node_output",
-            "category": "shader_category_main",
+            "name": "output",
+            "category": "main",
             "code": "vec4 final_Color = {in0};\nvec3 final_Emission = {in1};\nfloat final_Roughness = {in2};\nfloat final_Metallic = {in3};",
             "inputs": [
-                "shader_slot_color",
-                "shader_slot_emission",
-                "shader_slot_roughness",
-                "shader_slot_metallic"
+                "color",
+                "emission",
+                "roughness",
+                "metallic"
             ],
             "outputs": [],
             "signatures": [
@@ -52,12 +52,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_bool",
-            "category": "shader_category_constants",
+            "name": "bool",
+            "category": "constants",
             "code": "{outdef0} = {param0};",
             "inputs": [],
             "outputs": [
-                "shader_slot_value"
+                "value"
             ],
             "signatures": [
                 {
@@ -70,7 +70,7 @@
             "default_inputs": [],
             "parameters": [
                 {
-                    "name": "shader_param_value",
+                    "name": "value",
                     "default_value": {
                         "type": "bool",
                         "value": 0
@@ -88,12 +88,12 @@
             ]
         },
         {
-            "name": "shader_node_integer",
-            "category": "shader_category_constants",
+            "name": "integer",
+            "category": "constants",
             "code": "{outdef0} = {param0};",
             "inputs": [],
             "outputs": [
-                "shader_slot_value"
+                "value"
             ],
             "signatures": [
                 {
@@ -106,7 +106,7 @@
             "default_inputs": [],
             "parameters": [
                 {
-                    "name": "shader_param_integer",
+                    "name": "integer",
                     "default_value": {
                         "type": "int",
                         "value": 0
@@ -124,12 +124,12 @@
             ]
         },
         {
-            "name": "shader_node_number",
-            "category": "shader_category_constants",
+            "name": "number",
+            "category": "constants",
             "code": "{outdef0} = {param0};",
             "inputs": [],
             "outputs": [
-                "shader_slot_number"
+                "number"
             ],
             "signatures": [
                 {
@@ -142,7 +142,7 @@
             "default_inputs": [],
             "parameters": [
                 {
-                    "name": "shader_param_number",
+                    "name": "number",
                     "default_value": {
                         "type": "float",
                         "value": 0.0
@@ -160,12 +160,12 @@
             ]
         },
         {
-            "name": "shader_node_vector2",
-            "category": "shader_category_constants",
+            "name": "vector2",
+            "category": "constants",
             "code": "{outdef0} = {param0};",
             "inputs": [],
             "outputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "signatures": [
                 {
@@ -178,7 +178,7 @@
             "default_inputs": [],
             "parameters": [
                 {
-                    "name": "shader_param_vector",
+                    "name": "vector",
                     "default_value": {
                         "type": "float2",
                         "value": {
@@ -205,12 +205,12 @@
             ]
         },
         {
-            "name": "shader_node_vector3",
-            "category": "shader_category_constants",
+            "name": "vector3",
+            "category": "constants",
             "code": "{outdef0} = {param0};",
             "inputs": [],
             "outputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "signatures": [
                 {
@@ -223,7 +223,7 @@
             "default_inputs": [],
             "parameters": [
                 {
-                    "name": "shader_param_vector",
+                    "name": "vector",
                     "default_value": {
                         "type": "float3",
                         "value": {
@@ -253,12 +253,12 @@
             ]
         },
         {
-            "name": "shader_node_vector4",
-            "category": "shader_category_constants",
+            "name": "vector4",
+            "category": "constants",
             "code": "{outdef0} = {param0};",
             "inputs": [],
             "outputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "signatures": [
                 {
@@ -271,7 +271,7 @@
             "default_inputs": [],
             "parameters": [
                 {
-                    "name": "shader_param_vector",
+                    "name": "vector",
                     "default_value": {
                         "type": "float4",
                         "value": {
@@ -304,12 +304,12 @@
             ]
         },
         {
-            "name": "shader_node_color",
-            "category": "shader_category_constants",
+            "name": "color",
+            "category": "constants",
             "code": "{outdef0} = pixelpart_srgb_to_linear({param0});",
             "inputs": [],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -322,7 +322,7 @@
             "default_inputs": [],
             "parameters": [
                 {
-                    "name": "shader_param_color",
+                    "name": "color",
                     "default_value": {
                         "type": "color",
                         "value": {
@@ -355,12 +355,12 @@
             ]
         },
         {
-            "name": "shader_node_vertex_worldposition",
-            "category": "shader_category_inputs",
+            "name": "vertex_worldposition",
+            "category": "inputs",
             "code": "{outdef0} = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;",
             "inputs": [],
             "outputs": [
-                "shader_slot_position"
+                "position"
             ],
             "signatures": [
                 {
@@ -374,12 +374,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_vertex_viewposition",
-            "category": "shader_category_inputs",
+            "name": "vertex_viewposition",
+            "category": "inputs",
             "code": "{outdef0} = VERTEX;",
             "inputs": [],
             "outputs": [
-                "shader_slot_position"
+                "position"
             ],
             "signatures": [
                 {
@@ -393,12 +393,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_vertex_worldnormal",
-            "category": "shader_category_inputs",
+            "name": "vertex_worldnormal",
+            "category": "inputs",
             "code": "{outdef0} = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;",
             "inputs": [],
             "outputs": [
-                "shader_slot_normal"
+                "normal"
             ],
             "signatures": [
                 {
@@ -412,12 +412,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_vertex_viewnormal",
-            "category": "shader_category_inputs",
+            "name": "vertex_viewnormal",
+            "category": "inputs",
             "code": "{outdef0} = NORMAL;",
             "inputs": [],
             "outputs": [
-                "shader_slot_normal"
+                "normal"
             ],
             "signatures": [
                 {
@@ -431,12 +431,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_vertex_texturecoord",
-            "category": "shader_category_inputs",
+            "name": "vertex_texturecoord",
+            "category": "inputs",
             "code": "{outdef0} = UV;",
             "inputs": [],
             "outputs": [
-                "shader_slot_uv"
+                "uv"
             ],
             "signatures": [
                 {
@@ -450,12 +450,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_vertex_color",
-            "category": "shader_category_inputs",
+            "name": "vertex_color",
+            "category": "inputs",
             "code": "{outdef0} = COLOR;",
             "inputs": [],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -469,12 +469,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_vertex_velocity",
-            "category": "shader_category_inputs",
+            "name": "vertex_velocity",
+            "category": "inputs",
             "code": "{outdef0} = VELOCITY;",
             "inputs": [],
             "outputs": [
-                "shader_slot_velocity"
+                "velocity"
             ],
             "signatures": [
                 {
@@ -488,12 +488,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_vertex_life",
-            "category": "shader_category_inputs",
+            "name": "vertex_life",
+            "category": "inputs",
             "code": "{outdef0} = LIFE;",
             "inputs": [],
             "outputs": [
-                "shader_slot_life"
+                "life"
             ],
             "signatures": [
                 {
@@ -507,12 +507,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_vertex_objectid",
-            "category": "shader_category_inputs",
+            "name": "vertex_objectid",
+            "category": "inputs",
             "code": "{outdef0} = int(OBJECT_ID);",
             "inputs": [],
             "outputs": [
-                "shader_slot_id"
+                "id"
             ],
             "signatures": [
                 {
@@ -526,12 +526,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_effect_time",
-            "category": "shader_category_inputs",
+            "name": "effect_time",
+            "category": "inputs",
             "code": "{outdef0} = u_EffectTime;",
             "inputs": [],
             "outputs": [
-                "shader_slot_time"
+                "time"
             ],
             "signatures": [
                 {
@@ -545,12 +545,12 @@
             "parameters": []
         },
         {
-            "name": "shader_node_object_time",
-            "category": "shader_category_inputs",
+            "name": "object_time",
+            "category": "inputs",
             "code": "{outdef0} = u_ObjectTime;",
             "inputs": [],
             "outputs": [
-                "shader_slot_time"
+                "time"
             ],
             "signatures": [
                 {
@@ -564,15 +564,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_add",
-            "category": "shader_category_math",
+            "name": "add",
+            "category": "math",
             "code": "{outdef0} = {in0} + {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -634,15 +634,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_subtract",
-            "category": "shader_category_math",
+            "name": "subtract",
+            "category": "math",
             "code": "{outdef0} = {in0} - {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -704,15 +704,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_multiply",
-            "category": "shader_category_math",
+            "name": "multiply",
+            "category": "math",
             "code": "{outdef0} = {in0} * {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -774,15 +774,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_divide",
-            "category": "shader_category_math",
+            "name": "divide",
+            "category": "math",
             "code": "{outdef0} = {in0} / {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -844,15 +844,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_mod",
-            "category": "shader_category_math",
+            "name": "mod",
+            "category": "math",
             "code": "{outdef0} = mod({in0}, {in1});",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -905,15 +905,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_pow",
-            "category": "shader_category_math",
+            "name": "pow",
+            "category": "math",
             "code": "{outdef0} = pow({in0}, {in1});",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -975,14 +975,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_exp",
-            "category": "shader_category_math",
+            "name": "exp",
+            "category": "math",
             "code": "{outdef0} = exp({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1027,14 +1027,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_log",
-            "category": "shader_category_math",
+            "name": "log",
+            "category": "math",
             "code": "{outdef0} = log({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1079,14 +1079,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_sign",
-            "category": "shader_category_math",
+            "name": "sign",
+            "category": "math",
             "code": "{outdef0} = sign({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1139,14 +1139,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_abs",
-            "category": "shader_category_math",
+            "name": "abs",
+            "category": "math",
             "code": "{outdef0} = abs({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1199,15 +1199,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_min",
-            "category": "shader_category_math",
+            "name": "min",
+            "category": "math",
             "code": "{outdef0} = min({in0}, {in1});",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1269,15 +1269,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_max",
-            "category": "shader_category_math",
+            "name": "max",
+            "category": "math",
             "code": "{outdef0} = max({in0}, {in1});",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1339,16 +1339,16 @@
             "parameters": []
         },
         {
-            "name": "shader_node_clamp",
-            "category": "shader_category_math",
+            "name": "clamp",
+            "category": "math",
             "code": "{outdef0} = clamp({in0}, {in1}, {in2});",
             "inputs": [
-                "shader_slot_value",
-                "shader_slot_min",
-                "shader_slot_max"
+                "value",
+                "min",
+                "max"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1419,16 +1419,16 @@
             "parameters": []
         },
         {
-            "name": "shader_node_lerp",
-            "category": "shader_category_math",
+            "name": "lerp",
+            "category": "math",
             "code": "{outdef0} = mix({in0}, {in1}, {in2});",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b",
-                "shader_slot_factor"
+                "a",
+                "b",
+                "factor"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1489,14 +1489,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_floor",
-            "category": "shader_category_math",
+            "name": "floor",
+            "category": "math",
             "code": "{outdef0} = floor({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1541,14 +1541,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_ceil",
-            "category": "shader_category_math",
+            "name": "ceil",
+            "category": "math",
             "code": "{outdef0} = ceil({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1593,14 +1593,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_round",
-            "category": "shader_category_math",
+            "name": "round",
+            "category": "math",
             "code": "{outdef0} = round({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1645,14 +1645,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_sqrt",
-            "category": "shader_category_math",
+            "name": "sqrt",
+            "category": "math",
             "code": "{outdef0} = sqrt({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1697,14 +1697,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_sin",
-            "category": "shader_category_math",
+            "name": "sin",
+            "category": "math",
             "code": "{outdef0} = sin({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1749,14 +1749,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_cos",
-            "category": "shader_category_math",
+            "name": "cos",
+            "category": "math",
             "code": "{outdef0} = cos({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1801,14 +1801,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_asin",
-            "category": "shader_category_math",
+            "name": "asin",
+            "category": "math",
             "code": "{outdef0} = asin({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1853,14 +1853,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_acos",
-            "category": "shader_category_math",
+            "name": "acos",
+            "category": "math",
             "code": "{outdef0} = acos({in0});",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1905,15 +1905,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_dot",
-            "category": "shader_category_math",
+            "name": "dot",
+            "category": "math",
             "code": "{outdef0} = dot({in0}, {in1});",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1957,15 +1957,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_cross",
-            "category": "shader_category_math",
+            "name": "cross",
+            "category": "math",
             "code": "{outdef0} = cross({in0}, {in1});",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -1991,14 +1991,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_normalize",
-            "category": "shader_category_math",
+            "name": "normalize",
+            "category": "math",
             "code": "{outdef0} = normalize({in0});",
             "inputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2035,14 +2035,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_veclength",
-            "category": "shader_category_math",
+            "name": "veclength",
+            "category": "math",
             "code": "{outdef0} = length({in0});",
             "inputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2079,15 +2079,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_step",
-            "category": "shader_category_math",
+            "name": "step",
+            "category": "math",
             "code": "{outdef0} = step({in1}, {in0});",
             "inputs": [
-                "shader_slot_value",
-                "shader_slot_edge"
+                "value",
+                "edge"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2140,16 +2140,16 @@
             "parameters": []
         },
         {
-            "name": "shader_node_smoothstep",
-            "category": "shader_category_math",
+            "name": "smoothstep",
+            "category": "math",
             "code": "{outdef0} = smoothstep({in1}, {in2}, {in0});",
             "inputs": [
-                "shader_slot_value",
-                "shader_slot_edge1",
-                "shader_slot_edge2"
+                "value",
+                "edge1",
+                "edge2"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2210,14 +2210,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_threshold",
-            "category": "shader_category_math",
+            "name": "threshold",
+            "category": "math",
             "code": "{outdef0} = {in0};\nif({in0} <= {param0}) { {out0} = {param1}; }",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2237,7 +2237,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_threshold",
+                    "name": "threshold",
                     "default_value": {
                         "type": "float",
                         "value": 0.0
@@ -2253,7 +2253,7 @@
                     "value_names": []
                 },
                 {
-                    "name": "shader_param_output",
+                    "name": "output",
                     "default_value": {
                         "type": "float",
                         "value": 0.0
@@ -2271,15 +2271,15 @@
             ]
         },
         {
-            "name": "shader_node_equal",
-            "category": "shader_category_comparison",
+            "name": "equal",
+            "category": "comparison",
             "code": "{outdef0} = {in0} == {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2314,15 +2314,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_notequal",
-            "category": "shader_category_comparison",
+            "name": "notequal",
+            "category": "comparison",
             "code": "{outdef0} = {in0} != {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2357,15 +2357,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_approxequal",
-            "category": "shader_category_comparison",
+            "name": "approxequal",
+            "category": "comparison",
             "code": "{outdef0} = float(abs({in0} - {in1})) <= {param0};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2399,7 +2399,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_epsilon",
+                    "name": "epsilon",
                     "default_value": {
                         "type": "float",
                         "value": 0.001
@@ -2417,15 +2417,15 @@
             ]
         },
         {
-            "name": "shader_node_less",
-            "category": "shader_category_comparison",
+            "name": "less",
+            "category": "comparison",
             "code": "{outdef0} = {in0} < {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2460,15 +2460,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_lessorequal",
-            "category": "shader_category_comparison",
+            "name": "lessorequal",
+            "category": "comparison",
             "code": "{outdef0} = {in0} <= {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2503,15 +2503,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_greater",
-            "category": "shader_category_comparison",
+            "name": "greater",
+            "category": "comparison",
             "code": "{outdef0} = {in0} > {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2546,15 +2546,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_greaterorequal",
-            "category": "shader_category_comparison",
+            "name": "greaterorequal",
+            "category": "comparison",
             "code": "{outdef0} = {in0} >= {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2589,14 +2589,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_negate",
-            "category": "shader_category_logic",
+            "name": "negate",
+            "category": "logic",
             "code": "{outdef0} = !{in0};",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2617,15 +2617,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_and",
-            "category": "shader_category_logic",
+            "name": "and",
+            "category": "logic",
             "code": "{outdef0} = {in0} && {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2651,15 +2651,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_or",
-            "category": "shader_category_logic",
+            "name": "or",
+            "category": "logic",
             "code": "{outdef0} = {in0} || {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2685,15 +2685,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_xor",
-            "category": "shader_category_logic",
+            "name": "xor",
+            "category": "logic",
             "code": "{outdef0} = {in0} != {in1};",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2719,16 +2719,16 @@
             "parameters": []
         },
         {
-            "name": "shader_node_branch",
-            "category": "shader_category_logic",
+            "name": "branch",
+            "category": "logic",
             "code": "{outdef0} = {in0} ? {in1} : {in2};",
             "inputs": [
-                "shader_slot_predicate",
-                "shader_slot_true",
-                "shader_slot_false"
+                "predicate",
+                "true",
+                "false"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -2799,15 +2799,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_blend",
-            "category": "shader_category_colors",
+            "name": "blend",
+            "category": "colors",
             "code": "{outdef0} = pixelpart_blend({in0}, {in1}, {param0});",
             "inputs": [
-                "shader_slot_a",
-                "shader_slot_b"
+                "a",
+                "b"
             ],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -2832,7 +2832,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_mode",
+                    "name": "mode",
                     "default_value": {
                         "type": "enum",
                         "value": 0
@@ -2860,14 +2860,14 @@
             ]
         },
         {
-            "name": "shader_node_colorramp",
-            "category": "shader_category_colors",
+            "name": "colorramp",
+            "category": "colors",
             "code": "{outdef0} = vec4(1.0);\n{\nconst vec3 values[100] = vec3[]({param0});\n{out0} = pixelpart_srgb_to_linear(vec4(values[clamp(int({in0} * float(100 - 1)), 0, 100 - 1)], 1.0));\n}",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -2887,7 +2887,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_gradient",
+                    "name": "gradient",
                     "default_value": {
                         "type": "gradient",
                         "value": {
@@ -2965,15 +2965,15 @@
             ]
         },
         {
-            "name": "shader_node_brightness",
-            "category": "shader_category_colors",
+            "name": "brightness",
+            "category": "colors",
             "code": "{outdef0} = vec4({in0}.rgb + vec3({in1}), {in0}.a);",
             "inputs": [
-                "shader_slot_color",
-                "shader_slot_brightness"
+                "color",
+                "brightness"
             ],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -2999,15 +2999,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_exposure",
-            "category": "shader_category_colors",
+            "name": "exposure",
+            "category": "colors",
             "code": "{outdef0} = vec4({in0}.rgb * vec3(1.0 + {in1}), {in0}.a);",
             "inputs": [
-                "shader_slot_color",
-                "shader_slot_exposure"
+                "color",
+                "exposure"
             ],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -3033,15 +3033,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_contrast",
-            "category": "shader_category_colors",
+            "name": "contrast",
+            "category": "colors",
             "code": "{outdef0} = vec4(vec3(0.5) + ({in0}.rgb - vec3(0.5)) * (1.0 + {in1}), {in0}.a);",
             "inputs": [
-                "shader_slot_color",
-                "shader_slot_contrast"
+                "color",
+                "contrast"
             ],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -3067,15 +3067,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_saturation",
-            "category": "shader_category_colors",
+            "name": "saturation",
+            "category": "colors",
             "code": "{outdef0} = vec4(mix(vec3(dot({in0}.rgb, vec3(0.2126, 0.7152, 0.0722))), {in0}.rgb, 1.0 + {in1}), {in0}.a);",
             "inputs": [
-                "shader_slot_color",
-                "shader_slot_saturation"
+                "color",
+                "saturation"
             ],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -3101,15 +3101,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_posterize",
-            "category": "shader_category_colors",
+            "name": "posterize",
+            "category": "colors",
             "code": "{outdef0} = round({in0} * float({in1})) / float({in1});",
             "inputs": [
-                "shader_slot_color",
-                "shader_slot_number"
+                "color",
+                "number"
             ],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -3135,14 +3135,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_texture_image",
-            "category": "shader_category_textures",
+            "name": "texture_image",
+            "category": "textures",
             "code": "{outdef0} = texture({param0}, {in0});",
             "inputs": [
-                "shader_slot_uv"
+                "uv"
             ],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -3162,7 +3162,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_image",
+                    "name": "image",
                     "default_value": {
                         "type": "resource_image",
                         "value": ""
@@ -3180,15 +3180,15 @@
             ]
         },
         {
-            "name": "shader_node_texture_spritesheet",
-            "category": "shader_category_textures",
+            "name": "texture_spritesheet",
+            "category": "textures",
             "code": "{outdef0} = vec4(1.0);\nif({param3} == 0) {{out0} = texture({param0}, vec2(float(({in1} % ({param1} * {param2})) % {param1}) / float({param1}), float(({in1} % ({param1} * {param2})) / {param1}) / float({param2})) + vec2(1.0 / float({param1}), 1.0 / float({param2})) * {in0});}\nelse if({param3} == 1) {{out0} = texture({param0}, vec2(1.0 - float(({in1} % ({param1} * {param2})) % {param1}) / float({param1}) - 1.0 / float({param1}), float(({in1} % ({param1} * {param2})) / {param1}) / float({param2})) + vec2(1.0 / float({param1}), 1.0 / float({param2})) * {in0});}\nelse if({param3} == 2) {{out0} = texture({param0}, vec2(float(({in1} % ({param1} * {param2})) % {param1}) / float({param1}), 1.0 - float(({in1} % ({param1} * {param2})) / {param1}) / float({param2}) - 1.0 / float({param2})) + vec2(1.0 / float({param1}), 1.0 / float({param2})) * {in0});}\nelse if({param3} == 3) {{out0} = texture({param0}, vec2(1.0 - float(({in1} % ({param1} * {param2})) % {param1}) / float({param1}) - 1.0 / float({param1}), 1.0 - float(({in1} % ({param1} * {param2})) / {param1}) / float({param2}) - 1.0 / float({param2})) + vec2(1.0 / float({param1}), 1.0 / float({param2})) * {in0});\n}",
             "inputs": [
-                "shader_slot_uv",
-                "shader_slot_frame"
+                "uv",
+                "frame"
             ],
             "outputs": [
-                "shader_slot_color"
+                "color"
             ],
             "signatures": [
                 {
@@ -3213,7 +3213,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_image",
+                    "name": "image",
                     "default_value": {
                         "type": "resource_image",
                         "value": ""
@@ -3229,23 +3229,7 @@
                     "value_names": []
                 },
                 {
-                    "name": "shader_param_rownum",
-                    "default_value": {
-                        "type": "int",
-                        "value": 1
-                    },
-                    "min_value": {
-                        "type": "int",
-                        "value": 1
-                    },
-                    "max_value": {
-                        "type": "int",
-                        "value": 1024
-                    },
-                    "value_names": []
-                },
-                {
-                    "name": "shader_param_columnnum",
+                    "name": "rownum",
                     "default_value": {
                         "type": "int",
                         "value": 1
@@ -3261,7 +3245,23 @@
                     "value_names": []
                 },
                 {
-                    "name": "shader_param_texorigin",
+                    "name": "columnnum",
+                    "default_value": {
+                        "type": "int",
+                        "value": 1
+                    },
+                    "min_value": {
+                        "type": "int",
+                        "value": 1
+                    },
+                    "max_value": {
+                        "type": "int",
+                        "value": 1024
+                    },
+                    "value_names": []
+                },
+                {
+                    "name": "texorigin",
                     "default_value": {
                         "type": "enum",
                         "value": 2
@@ -3284,17 +3284,17 @@
             ]
         },
         {
-            "name": "shader_node_spritesheet",
-            "category": "shader_category_textures",
+            "name": "spritesheet",
+            "category": "textures",
             "code": "{outdef0} = {in0};\nif({param0} == 0) {{out0} = vec2(float(({in1} % ({in2} * {in3})) % {in2}) / float({in2}), float(({in1} % ({in2} * {in3})) / {in2}) / float({in3})) + vec2(1.0 / float({in2}), 1.0 / float({in3})) * {in0};}\nelse if({param0} == 1) {{out0} = vec2(1.0 - float(({in1} % ({in2} * {in3})) % {in2}) / float({in2}) - 1.0 / float({in2}), float(({in1} % ({in2} * {in3})) / {in2}) / float({in3})) + vec2(1.0 / float({in2}), 1.0 / float({in3})) * {in0};}\nelse if({param0} == 2) {{out0} = vec2(float(({in1} % ({in2} * {in3})) % {in2}) / float({in2}), 1.0 - float(({in1} % ({in2} * {in3})) / {in2}) / float({in3}) - 1.0 / float({in3})) + vec2(1.0 / float({in2}), 1.0 / float({in3})) * {in0};}\nelse if({param0} == 3) {{out0} = vec2(1.0 - float(({in1} % ({in2} * {in3})) % {in2}) / float({in2}) - 1.0 / float({in2}), 1.0 - float(({in1} % ({in2} * {in3})) / {in2}) / float({in3}) - 1.0 / float({in3})) + vec2(1.0 / float({in2}), 1.0 / float({in3})) * {in0};\n}",
             "inputs": [
-                "shader_slot_uv",
-                "shader_slot_frame",
-                "shader_slot_rownum",
-                "shader_slot_columnnum"
+                "uv",
+                "frame",
+                "rownum",
+                "columnnum"
             ],
             "outputs": [
-                "shader_slot_uv"
+                "uv"
             ],
             "signatures": [
                 {
@@ -3329,7 +3329,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_texorigin",
+                    "name": "texorigin",
                     "default_value": {
                         "type": "enum",
                         "value": 2
@@ -3352,16 +3352,16 @@
             ]
         },
         {
-            "name": "shader_node_tilingoffset",
-            "category": "shader_category_textures",
+            "name": "tilingoffset",
+            "category": "textures",
             "code": "{outdef0} = {in0} * {in1} + {in2};",
             "inputs": [
-                "shader_slot_uv",
-                "shader_slot_tiling",
-                "shader_slot_offset"
+                "uv",
+                "tiling",
+                "offset"
             ],
             "outputs": [
-                "shader_slot_uv"
+                "uv"
             ],
             "signatures": [
                 {
@@ -3398,15 +3398,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_twirl",
-            "category": "shader_category_textures",
+            "name": "twirl",
+            "category": "textures",
             "code": "{outdef0} = {in0} - vec2(0.5);\n{out0} = vec2(cos(atan({out0}.y, {out0}.x) + length({out0}) * {in1}), sin(atan({out0}.y, {out0}.x) + length({out0}) * {in1})) * length({out0}) + vec2(0.5);",
             "inputs": [
-                "shader_slot_uv",
-                "shader_slot_amount"
+                "uv",
+                "amount"
             ],
             "outputs": [
-                "shader_slot_uv"
+                "uv"
             ],
             "signatures": [
                 {
@@ -3432,16 +3432,16 @@
             "parameters": []
         },
         {
-            "name": "shader_node_circlemask",
-            "category": "shader_category_procedural",
+            "name": "circlemask",
+            "category": "procedural",
             "code": "{outdef0} = clamp(1.0 - smoothstep({in1}, {in1} + {in2}, length({in0} - vec2(0.5, 0.5))), 0.0, 1.0);",
             "inputs": [
-                "shader_slot_uv",
-                "shader_slot_radius",
-                "shader_slot_smoothness"
+                "uv",
+                "radius",
+                "smoothness"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -3472,18 +3472,18 @@
             "parameters": []
         },
         {
-            "name": "shader_node_noise1d",
-            "category": "shader_category_procedural",
+            "name": "noise1d",
+            "category": "procedural",
             "code": "{outdef0} = 0.0;\n{\nfloat amplitude = {in1};\nfloat frequency = {in2};\nfor(int i = 0; i < {param0}; i++) {\n{out0} += amplitude * pixelpart_noise1d({in0} * frequency);\namplitude *= {in3};\nfrequency *= {in4};\n}\n}",
             "inputs": [
-                "shader_slot_position",
-                "shader_slot_amplitude",
-                "shader_slot_frequency",
-                "shader_slot_persistence",
-                "shader_slot_lacunarity"
+                "position",
+                "amplitude",
+                "frequency",
+                "persistence",
+                "lacunarity"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -3523,7 +3523,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_octaves",
+                    "name": "octaves",
                     "default_value": {
                         "type": "int",
                         "value": 1
@@ -3541,18 +3541,18 @@
             ]
         },
         {
-            "name": "shader_node_noise2d",
-            "category": "shader_category_procedural",
+            "name": "noise2d",
+            "category": "procedural",
             "code": "{outdef0} = 0.0;\n{\nfloat amplitude = {in1};\nfloat frequency = {in2};\nfor(int i = 0; i < {param0}; i++) {\n{out0} += amplitude * pixelpart_noise2d(vec2({in0}.x * frequency, {in0}.y * frequency));\namplitude *= {in3};\nfrequency *= {in4};\n}\n}",
             "inputs": [
-                "shader_slot_position",
-                "shader_slot_amplitude",
-                "shader_slot_frequency",
-                "shader_slot_persistence",
-                "shader_slot_lacunarity"
+                "position",
+                "amplitude",
+                "frequency",
+                "persistence",
+                "lacunarity"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -3592,7 +3592,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_octaves",
+                    "name": "octaves",
                     "default_value": {
                         "type": "int",
                         "value": 1
@@ -3610,18 +3610,18 @@
             ]
         },
         {
-            "name": "shader_node_frameanimation",
-            "category": "shader_category_util",
+            "name": "frameanimation",
+            "category": "util",
             "code": "{outdef0} = {in3};\n{out0} += {in4} ? int(mod({in0} / {in1} * float({in2}), float({in2}))) : clamp(int({in0} / {in1} * float({in2})), 0, {in2} - 1);",
             "inputs": [
-                "shader_slot_time",
-                "shader_slot_duration",
-                "shader_slot_frames",
-                "shader_slot_startframe",
-                "shader_slot_loop"
+                "time",
+                "duration",
+                "frames",
+                "startframe",
+                "loop"
             ],
             "outputs": [
-                "shader_slot_frame"
+                "frame"
             ],
             "signatures": [
                 {
@@ -3662,14 +3662,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_softparticlefade",
-            "category": "shader_category_util",
+            "name": "softparticlefade",
+            "category": "util",
             "code": " {outdef0} = pixelpart_soft_particle_fade(u_DepthTexture, INV_PROJECTION_MATRIX, SCREEN_UV, VERTEX.z, {in0});",
             "inputs": [
-                "shader_slot_transition"
+                "transition"
             ],
             "outputs": [
-                "shader_slot_factor"
+                "factor"
             ],
             "signatures": [
                 {
@@ -3690,14 +3690,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_distancefade",
-            "category": "shader_category_util",
+            "name": "distancefade",
+            "category": "util",
             "code": "{outdef0} = pixelpart_distance_fade(VERTEX.z, {in0});",
             "inputs": [
-                "shader_slot_transition"
+                "transition"
             ],
             "outputs": [
-                "shader_slot_factor"
+                "factor"
             ],
             "signatures": [
                 {
@@ -3718,14 +3718,14 @@
             "parameters": []
         },
         {
-            "name": "shader_node_curve",
-            "category": "shader_category_util",
+            "name": "curve",
+            "category": "util",
             "code": "{outdef0} = 0.0;\n{\nconst float values[100] = float[]({param0});\n{out0} = values[clamp(int({in0} * float(100 - 1)), 0, 100 - 1)];\n}",
             "inputs": [
-                "shader_slot_value"
+                "value"
             ],
             "outputs": [
-                "shader_slot_result"
+                "result"
             ],
             "signatures": [
                 {
@@ -3745,7 +3745,7 @@
             ],
             "parameters": [
                 {
-                    "name": "shader_param_curve",
+                    "name": "curve",
                     "default_value": {
                         "type": "curve",
                         "value": {
@@ -3799,15 +3799,15 @@
             ]
         },
         {
-            "name": "shader_node_split2",
-            "category": "shader_category_util",
+            "name": "split2",
+            "category": "util",
             "code": "{outdef0} = {in0}.x;\n{outdef1} = {in0}.y;",
             "inputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "outputs": [
-                "shader_slot_x",
-                "shader_slot_y"
+                "x",
+                "y"
             ],
             "signatures": [
                 {
@@ -3829,16 +3829,16 @@
             "parameters": []
         },
         {
-            "name": "shader_node_split3",
-            "category": "shader_category_util",
+            "name": "split3",
+            "category": "util",
             "code": "{outdef0} = {in0}.x;\n{outdef1} = {in0}.y;\n{outdef2} = {in0}.z;",
             "inputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "outputs": [
-                "shader_slot_x",
-                "shader_slot_y",
-                "shader_slot_z"
+                "x",
+                "y",
+                "z"
             ],
             "signatures": [
                 {
@@ -3861,17 +3861,17 @@
             "parameters": []
         },
         {
-            "name": "shader_node_split4",
-            "category": "shader_category_util",
+            "name": "split4",
+            "category": "util",
             "code": "{outdef0} = {in0}.x;\n{outdef1} = {in0}.y;\n{outdef2} = {in0}.z;\n{outdef3} = {in0}.w;",
             "inputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "outputs": [
-                "shader_slot_x",
-                "shader_slot_y",
-                "shader_slot_z",
-                "shader_slot_w"
+                "x",
+                "y",
+                "z",
+                "w"
             ],
             "signatures": [
                 {
@@ -3895,15 +3895,15 @@
             "parameters": []
         },
         {
-            "name": "shader_node_merge2",
-            "category": "shader_category_util",
+            "name": "merge2",
+            "category": "util",
             "code": "{outdef0} = vec2({in0}, {in1});",
             "inputs": [
-                "shader_slot_x",
-                "shader_slot_y"
+                "x",
+                "y"
             ],
             "outputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "signatures": [
                 {
@@ -3929,16 +3929,16 @@
             "parameters": []
         },
         {
-            "name": "shader_node_merge3",
-            "category": "shader_category_util",
+            "name": "merge3",
+            "category": "util",
             "code": "{outdef0} = vec3({in0}, {in1}, {in2});",
             "inputs": [
-                "shader_slot_x",
-                "shader_slot_y",
-                "shader_slot_z"
+                "x",
+                "y",
+                "z"
             ],
             "outputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "signatures": [
                 {
@@ -3969,17 +3969,17 @@
             "parameters": []
         },
         {
-            "name": "shader_node_merge4",
-            "category": "shader_category_util",
+            "name": "merge4",
+            "category": "util",
             "code": "{outdef0} = vec4({in0}, {in1}, {in2}, {in3});",
             "inputs": [
-                "shader_slot_x",
-                "shader_slot_y",
-                "shader_slot_z",
-                "shader_slot_w"
+                "x",
+                "y",
+                "z",
+                "w"
             ],
             "outputs": [
-                "shader_slot_vector"
+                "vector"
             ],
             "signatures": [
                 {
