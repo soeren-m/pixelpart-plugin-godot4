@@ -9,6 +9,8 @@ uniform sampler2D u_DepthTexture : hint_depth_texture, filter_nearest, repeat_di
 uniform vec3 u_Emission = vec3(0.0, 0.0, 0.0);
 uniform float u_Roughness = 0.5;
 uniform float u_Metallic = 0.0;
+uniform bool u_SphericalNormals = false;
+uniform float u_SphericalNormalFactor = 0.0;
 uniform int u_ColorBlendMode = 0;
 uniform int u_SpriteSheetRowNumber = 1;
 uniform int u_SpriteSheetColumnNumber = 1;
@@ -28,6 +30,7 @@ varying float LIFE;
 #include "res://addons/pixelpart/shaders/PixelpartBlend.gdshaderinc"
 #include "res://addons/pixelpart/shaders/PixelpartFade.gdshaderinc"
 #include "res://addons/pixelpart/shaders/PixelpartSpriteSheetAnimation.gdshaderinc"
+#include "res://addons/pixelpart/shaders/PixelpartSphericalNormals.gdshaderinc"
 
 void vertex() {
 	COLOR = pixelpart_srgb_to_linear(COLOR);
@@ -55,6 +58,11 @@ void fragment() {
 
 	if(OUTPUT_IS_SRGB) {
 		color = pixelpart_linear_to_srgb(color);
+	}
+
+	if(u_SphericalNormals) {
+		NORMAL_MAP = pixelpart_spherical_sprite_normal(vec3(0.0, 0.0, 1.0), UV,
+			clamp(u_SphericalNormalFactor, 0.0, 1.0));
 	}
 
 	ALBEDO = color.rgb;
