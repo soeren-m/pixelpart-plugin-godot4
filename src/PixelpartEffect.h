@@ -489,6 +489,26 @@ public:
 	 */
 	Ref<PixelpartParticleType> get_particle_type_at_index(int index) const;
 
+	/**
+	 * @brief Return the given point converted to the effect's coordinate space.
+	 *
+	 * Use this method when you set positions as effect inputs, for example.
+	 *
+	 * @param point Point to convert
+	 * @return Converted point
+	 */
+	Vector3 to_effect_coordinates(Vector3 point) const;
+
+	/**
+	 * @brief Return the given point converted back from the effect's coordinate space.
+	 *
+	 * Opposite of @ref to_effect_coordinates.
+	 *
+	 * @param point Point to convert
+	 * @return Converted point
+	 */
+	Vector3 from_effect_coordinates(Vector3 point) const;
+
 #ifdef DOXYGEN
 	/**
 	 * @brief Return the effect node with the given name.

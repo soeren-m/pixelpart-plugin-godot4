@@ -222,7 +222,7 @@ bool PixelpartEffect2D::is_random_seed_enabled() const {
 }
 
 void PixelpartEffect2D::set_effect_scale(float scale) {
-	effectScale = scale;
+	effectScale = std::max(scale, 0.01f);
 	apply_transform();
 }
 float PixelpartEffect2D::get_effect_scale() const {
@@ -325,6 +325,23 @@ Ref<PixelpartParticleType> PixelpartEffect2D::get_particle_type_at_index(int ind
 	return effectRuntime.get_particle_type_at_index(index);
 }
 
+Vector3 PixelpartEffect2D::to_effect_coordinates(Vector3 point) const {
+	Vector3 finalScale = Vector3(
+		effectScale * (flipH ? -1.0f : 1.0f),
+		effectScale * (flipV ? -1.0f : 1.0f),
+		effectScale);
+
+	return point / finalScale;
+}
+Vector3 PixelpartEffect2D::from_effect_coordinates(Vector3 point) const {
+	Vector3 finalScale = Vector3(
+		effectScale * (flipH ? -1.0f : 1.0f),
+		effectScale * (flipV ? -1.0f : 1.0f),
+		effectScale);
+
+	return point * finalScale;
+}
+
 void PixelpartEffect2D::apply_transform() {
 	pixelpart::float2_t scale = pixelpart::float2_t(
 		flipH ? -1.0 : +1.0,
@@ -424,6 +441,8 @@ void PixelpartEffect2D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("find_particle_type", "name"), &PixelpartEffect2D::find_particle_type);
 	ClassDB::bind_method(D_METHOD("get_particle_type", "id"), &PixelpartEffect2D::get_particle_type);
 	ClassDB::bind_method(D_METHOD("get_particle_type_at_index", "index"), &PixelpartEffect2D::get_particle_type_at_index);
+	ClassDB::bind_method(D_METHOD("to_effect_coordinates", "point"), &PixelpartEffect2D::to_effect_coordinates);
+	ClassDB::bind_method(D_METHOD("from_effect_coordinates", "point"), &PixelpartEffect2D::from_effect_coordinates);
 
 	ADD_SIGNAL(MethodInfo("finished"));
 	ADD_SIGNAL(MethodInfo("effect_event",
@@ -446,7 +465,7 @@ void PixelpartEffect2D::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "inputs"), "set_inputs", "get_inputs");
 
 	ADD_GROUP("Rendering", "");
-	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "effect_scale", PROPERTY_HINT_RANGE, "0.0,1000.0,0.1,or_greater,exp"), "set_effect_scale", "get_effect_scale");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "effect_scale", PROPERTY_HINT_RANGE, "0.01,1000.0,0.01,or_greater,exp"), "set_effect_scale", "get_effect_scale");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "flip_h"), "set_flip_h", "get_flip_h");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "flip_v"), "set_flip_v", "get_flip_v");
 

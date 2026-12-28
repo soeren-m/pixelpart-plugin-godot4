@@ -224,7 +224,7 @@ bool PixelpartEffect::is_random_seed_enabled() const {
 }
 
 void PixelpartEffect::set_effect_scale(float scale) {
-	effectScale = scale;
+	effectScale = std::max(scale, 0.01f);
 	apply_transform();
 }
 float PixelpartEffect::get_effect_scale() const {
@@ -310,6 +310,13 @@ Ref<PixelpartParticleType> PixelpartEffect::get_particle_type(int id) const {
 }
 Ref<PixelpartParticleType> PixelpartEffect::get_particle_type_at_index(int index) const {
 	return effectRuntime.get_particle_type_at_index(index);
+}
+
+Vector3 PixelpartEffect::to_effect_coordinates(Vector3 point) const {
+	return point / effectScale;
+}
+Vector3 PixelpartEffect::from_effect_coordinates(Vector3 point) const {
+	return point * effectScale;
 }
 
 void PixelpartEffect::apply_transform() {
@@ -405,6 +412,8 @@ void PixelpartEffect::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("find_particle_type", "name"), &PixelpartEffect::find_particle_type);
 	ClassDB::bind_method(D_METHOD("get_particle_type", "id"), &PixelpartEffect::get_particle_type);
 	ClassDB::bind_method(D_METHOD("get_particle_type_at_index", "index"), &PixelpartEffect::get_particle_type_at_index);
+	ClassDB::bind_method(D_METHOD("to_effect_coordinates", "point"), &PixelpartEffect::to_effect_coordinates);
+	ClassDB::bind_method(D_METHOD("from_effect_coordinates", "point"), &PixelpartEffect::from_effect_coordinates);
 
 	ADD_SIGNAL(MethodInfo("finished"));
 	ADD_SIGNAL(MethodInfo("effect_event",
@@ -427,7 +436,7 @@ void PixelpartEffect::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "inputs"), "set_inputs", "get_inputs");
 
 	ADD_GROUP("Rendering", "");
-	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "effect_scale", PROPERTY_HINT_RANGE, "0.0,1000.0,0.1,or_greater,exp"), "set_effect_scale", "get_effect_scale");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "effect_scale", PROPERTY_HINT_RANGE, "0.01,1000.0,0.01,or_greater,exp"), "set_effect_scale", "get_effect_scale");
 
 	// Deprecated
 	ClassDB::bind_method(D_METHOD("reset"), &PixelpartEffect::reset);
